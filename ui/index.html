@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SciFig Studio v0.4.1 — 玻尔科学空间科研出图与拼版插件</title>
+  <title>SciFig Studio v0.4.1 — Scientific Figure Composer &amp; Lint Workbench</title>
   <style>
     :root {
       --bg: #f6f8fb; --card: #ffffff; --panel: #f1f5f9; --border: #dde3ec;
@@ -33,7 +33,7 @@
     .pill-ok { background: var(--ok); color: #fff; border-color: var(--ok); }
     .pill-warn { background: var(--warn); color: #fff; border-color: var(--warn); }
     .pill-err { background: var(--err); color: #fff; border-color: var(--err); }
-    .grid { display: grid; grid-template-columns: 385px 1fr; gap: 14px; align-items: start; }
+    .grid { display: grid; grid-template-columns: 390px 1fr; gap: 14px; align-items: start; }
     @media (max-width: 1060px) { .grid { grid-template-columns: 1fr; } }
     .stack { display: flex; flex-direction: column; gap: 12px; }
     .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
@@ -73,15 +73,16 @@
       <div class="brand">
         <div class="logo">SF</div>
         <div>
-          <div class="title">SciFig Studio v0.4.1 · 玻尔科研出图与拼版工作台</div>
-          <div class="sub">100% 离线零 CDN 插件 · 6 大科研数据图 · 投稿前一键体检 · 玻尔工作区文件直读与双向 Agent 互通</div>
+          <div id="brandTitle" class="title">SciFig Studio v0.4.1 · Scientific Figure Composer &amp; Lint Workbench</div>
+          <div id="brandSub" class="sub">100% Offline Zero-CDN Plugin · 6 Scientific Charts · Pre-Submission Figure Lint · Bohrium Workspace &amp; Agent Bridge</div>
         </div>
       </div>
       <div class="tabs">
-        <button class="nav-tab active" data-tab="composer">① 多图拼版与体检 <span id="panelCountBadge" class="badge">4</span></button>
-        <button class="nav-tab" data-tab="datachart">② 6 大科研数据图</button>
-        <button class="nav-tab" data-tab="diagram">③ 流程/机制图</button>
-        <button id="simAgentBtn" class="btn btn-outline">⚡ 模拟玻尔下发拼版</button>
+        <button class="nav-tab active" data-tab="composer"><span data-i18n="tab_composer">① Multi-Panel &amp; Lint</span> <span id="panelCountBadge" class="badge">4</span></button>
+        <button class="nav-tab" data-tab="datachart" data-i18n="tab_datachart">② 6 Data Charts</button>
+        <button class="nav-tab" data-tab="diagram" data-i18n="tab_diagram">③ Vector Diagrams</button>
+        <button id="simAgentBtn" class="btn btn-outline" data-i18n="btn_sim_agent">⚡ Simulate Agent Dispatch</button>
+        <button id="langToggleBtn" class="btn" title="Switch Language">🌐 中文</button>
       </div>
     </header>
 
@@ -90,71 +91,71 @@
       <div class="stack">
         <div class="card">
           <div class="card-hd">
-            <div><h2>玻尔工作空间文件直读</h2><div class="sub">一键把工作区 CSV/图送入拼版</div></div>
-            <label class="btn btn-sm" style="cursor:pointer;">+ 本地图片<input id="panelUploadInput" type="file" accept="image/*" multiple style="display:none;"/></label>
+            <div><h2 data-i18n="ws_title">Bohrium Workspace Files</h2><div class="sub" data-i18n="ws_sub">One-click import CSV / figures into composer</div></div>
+            <label class="btn btn-sm" style="cursor:pointer;"><span data-i18n="btn_local_img">+ Local Image</span><input id="panelUploadInput" type="file" accept="image/*" multiple style="display:none;"/></label>
           </div>
           <div id="workspaceFileList" class="card-bd" style="max-height:180px;overflow:auto;"></div>
         </div>
 
         <div class="card">
           <div class="card-hd">
-            <h2>当前子图（点击选图追问）</h2>
+            <h2 data-i18n="panels_title">Active Panels (Click to Query Agent)</h2>
             <div style="display:flex;gap:5px;align-items:center;">
-              <button id="saveSnapBtn" class="btn btn-sm">存版本</button>
-              <select id="snapSel" style="width:auto;padding:3px 6px;"><option value="">版本 (1)</option></select>
+              <button id="saveSnapBtn" class="btn btn-sm" data-i18n="btn_save_snap">Snapshot</button>
+              <select id="snapSel" style="width:auto;padding:3px 6px;"><option value="">Versions (1)</option></select>
             </div>
           </div>
           <div id="panelList" class="card-bd" style="max-height:205px;overflow:auto;"></div>
         </div>
 
         <div class="card">
-          <div class="card-hd"><h2>顶刊排版与体检参数</h2></div>
+          <div class="card-hd"><h2 data-i18n="layout_title">Journal Layout &amp; Lint Settings</h2></div>
           <div class="card-bd stack">
             <div class="form-grid">
-              <label class="field">目标期刊栏宽
+              <label class="field"><span data-i18n="lbl_journal">Target Journal Width</span>
                 <select id="compJournal">
-                  <option value="nature_double">Nature 双栏 (183 mm)</option>
-                  <option value="nature_single">Nature 单栏 (89 mm)</option>
-                  <option value="cell_double">Cell 双栏 (174 mm)</option>
-                  <option value="science_double">Science 双栏 (120 mm)</option>
-                  <option value="ppt_wide">PPT 宽屏 (16:9)</option>
+                  <option value="nature_double" data-i18n="opt_nat_d">Nature Double (183 mm)</option>
+                  <option value="nature_single" data-i18n="opt_nat_s">Nature Single (89 mm)</option>
+                  <option value="cell_double" data-i18n="opt_cell_d">Cell Double (174 mm)</option>
+                  <option value="science_double" data-i18n="opt_sci_d">Science Double (120 mm)</option>
+                  <option value="ppt_wide" data-i18n="opt_ppt">Presentation 16:9 (254 mm)</option>
                 </select>
               </label>
-              <label class="field">网格布局
+              <label class="field"><span data-i18n="lbl_grid">Grid Layout</span>
                 <select id="compLayout">
-                  <option value="grid2x2">2 × 2 四宫格</option>
-                  <option value="top1bottom2">上1通栏 + 下2并排</option>
-                  <option value="left1right2">左1大 + 右2小</option>
-                  <option value="row3">1 × 3 横排</option>
+                  <option value="grid2x2" data-i18n="opt_grid2x2">2 × 2 Grid</option>
+                  <option value="top1bottom2" data-i18n="opt_top1">1 Wide Top + 2 Bottom</option>
+                  <option value="left1right2" data-i18n="opt_left1">1 Large Left + 2 Right</option>
+                  <option value="row3" data-i18n="opt_row3">1 × 3 Horizontal Row</option>
                 </select>
               </label>
-              <label class="field">角标格式
+              <label class="field"><span data-i18n="lbl_panel_style">Panel Label Style</span>
                 <select id="compLabelStyle">
                   <option value="lower_bold">a, b, c (Nature)</option>
                   <option value="upper_bold">A, B, C (Cell)</option>
                   <option value="paren">(a), (b), (c)</option>
                 </select>
               </label>
-              <label class="field">导出分辨率
+              <label class="field"><span data-i18n="lbl_dpi">Export Resolution</span>
                 <select id="compDpi">
-                  <option value="300">300 DPI (印刷级)</option>
-                  <option value="150">150 DPI (草稿)</option>
+                  <option value="300" data-i18n="opt_dpi300">300 DPI (Print-Ready)</option>
+                  <option value="150" data-i18n="opt_dpi150">150 DPI (Draft)</option>
                 </select>
               </label>
-              <label class="field" style="white-space:nowrap">印刷字号 (<span id="fontPtVal">7.0</span> pt)
+              <label class="field"><span style="white-space:nowrap;"><span data-i18n="lbl_font">Print Font</span> (<span id="fontPtVal">7.0</span> pt)</span>
                 <input id="compFontPt" type="range" min="4.0" max="10.0" step="0.5" value="7.0" style="margin-top:6px;" />
               </label>
-              <label class="field">配色合规模拟
+              <label class="field"><span data-i18n="lbl_palette">Colorblind Safety Mode</span>
                 <select id="compPaletteMode">
-                  <option value="okabe_safe">色盲安全色系</option>
-                  <option value="red_green_risk">红绿对比（触发预警）</option>
+                  <option value="okabe_safe" data-i18n="opt_okabe">Colorblind-Safe Palette</option>
+                  <option value="red_green_risk" data-i18n="opt_rg">Red-Green Clash (Trigger Lint)</option>
                 </select>
               </label>
             </div>
             <div style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--muted);padding-top:6px;border-top:1px solid var(--border);">
-              <label><input id="compCapTog" type="checkbox" checked /> 子图标题</label>
-              <label><input id="compBrdTog" type="checkbox" /> 细边框</label>
-              <button id="expProjBtn" class="btn btn-sm">导出 .scifig.json</button>
+              <label><input id="compCapTog" type="checkbox" checked /> <span data-i18n="chk_cap">Panel Titles</span></label>
+              <label><input id="compBrdTog" type="checkbox" /> <span data-i18n="chk_brd">Thin Border</span></label>
+              <button id="expProjBtn" class="btn btn-sm" data-i18n="btn_exp_json">Export .scifig.json</button>
             </div>
           </div>
         </div>
@@ -163,41 +164,41 @@
       <div class="stack">
         <section class="card">
           <div class="card-hd">
-            <div><h2>整版投稿预览</h2><div id="compMeta" class="sub"></div></div>
+            <div><h2 data-i18n="preview_title">Publication Figure Preview</h2><div id="compMeta" class="sub"></div></div>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button id="expPngBtn" class="btn btn-primary">导出高清 PNG</button>
-              <button id="expSvgBtn" class="btn">导出矢量 SVG</button>
-              <button id="saveWsBtn" class="btn">保存到玻尔工作区</button>
+              <button id="expPngBtn" class="btn btn-primary" data-i18n="btn_exp_png">Export 300 DPI PNG</button>
+              <button id="expSvgBtn" class="btn" data-i18n="btn_exp_svg">Export Vector SVG</button>
+              <button id="saveWsBtn" class="btn" data-i18n="btn_save_ws">Save to Workspace</button>
             </div>
           </div>
           <div class="subbar">
-            <span id="selHint" class="sub">点击任意子图激活玻尔对话联动</span>
+            <span id="selHint" class="sub">Click any panel to trigger Bohrium Agent follow-up</span>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <button id="askResBtn" class="btn btn-sm">💬 让玻尔 Agent 写 Results</button>
-              <button id="askRevBtn" class="btn btn-sm">🔍 让玻尔 Agent 查审稿漏洞</button>
+              <button id="askResBtn" class="btn btn-sm" data-i18n="btn_ask_res">💬 Draft Results via Agent</button>
+              <button id="askRevBtn" class="btn btn-sm" data-i18n="btn_ask_rev">🔍 Reviewer Audit via Agent</button>
             </div>
           </div>
           <div class="stage"><div id="composerPaper" class="paper"></div></div>
           <div class="card-bd" style="border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;">
             <div id="compLegend" class="sub" style="flex:1;"></div>
-            <button id="copyLegBtn" class="btn btn-sm">复制联合图注</button>
+            <button id="copyLegBtn" class="btn btn-sm" data-i18n="btn_copy_leg">Copy Figure Legend</button>
           </div>
         </section>
 
         <section class="card">
           <div class="card-hd">
             <div style="display:flex;align-items:center;gap:8px;">
-              <h2>投稿前图表一键体检（Pre-Submission Figure Lint）</h2>
+              <h2 data-i18n="lint_title">Pre-Submission Figure Lint (6 Objective Checks)</h2>
               <span id="lintBadge" class="pill pill-ok"></span>
             </div>
-            <button id="fixAllBtn" class="btn btn-primary btn-sm hidden">⚡ 一键全部修复</button>
+            <button id="fixAllBtn" class="btn btn-primary btn-sm hidden" data-i18n="btn_fix_all">⚡ Auto-Fix All</button>
           </div>
           <div id="lintGrid" class="card-bd lint-grid"></div>
         </section>
 
         <div class="card card-bd" style="padding:9px 14px;font-size:12px;">
-          <strong style="color:var(--primary);">Bohrium Bridge：</strong>
-          <span id="bridgeLog" class="sub mono">就绪，监听 bohrium:scifig:load_panels / bohrium:agent:followup</span>
+          <strong style="color:var(--primary);">Bohrium Bridge:</strong>
+          <span id="bridgeLog" class="sub mono">Ready — listening for bohrium:scifig:load_panels / bohrium:agent:followup</span>
         </div>
       </div>
     </main>
@@ -205,30 +206,30 @@
     <!-- TAB 2: 6 SCIENTIFIC DATA CHARTS -->
     <main id="viewDataChart" class="grid hidden">
       <div class="card">
-        <div class="card-hd"><h2>选择 6 大科研高频图型</h2></div>
+        <div class="card-hd"><h2 data-i18n="dc_select_title">6 Core Scientific Chart Types</h2></div>
         <div class="card-bd stack">
           <div class="form-grid" id="ctypeGrid">
-            <button class="ctype-btn" data-ctype="bar"><strong>📊 柱状 + 散点</strong><div class="sub">均值±SD 组间对比</div></button>
-            <button class="ctype-btn" data-ctype="box"><strong>📦 箱线 + 散点</strong><div class="sub">偏态/离群值稳健</div></button>
-            <button class="ctype-btn active" data-ctype="line"><strong>📈 折线趋势图</strong><div class="sub">生长曲线 / 时间序列</div></button>
-            <button class="ctype-btn" data-ctype="scatter"><strong>🔬 散点回归图</strong><div class="sub">拟合线 + R² 与 p 值</div></button>
-            <button class="ctype-btn" data-ctype="heatmap"><strong>🔥 表达量热图</strong><div class="sub">多基因多条件矩阵</div></button>
-            <button class="ctype-btn" data-ctype="paired"><strong>🔗 前后配对连线</strong><div class="sub">同个体 Pre vs Post</div></button>
+            <button class="ctype-btn" data-ctype="bar"><strong data-i18n="ct_bar_h">📊 Bar + Points</strong><div class="sub" data-i18n="ct_bar_s">Mean ± SD group comparison</div></button>
+            <button class="ctype-btn" data-ctype="box"><strong data-i18n="ct_box_h">📦 Box + Points</strong><div class="sub" data-i18n="ct_box_s">Skew / outlier robust</div></button>
+            <button class="ctype-btn active" data-ctype="line"><strong data-i18n="ct_line_h">📈 Trend Line</strong><div class="sub" data-i18n="ct_line_s">Growth curve / time series</div></button>
+            <button class="ctype-btn" data-ctype="scatter"><strong data-i18n="ct_scat_h">🔬 Regression</strong><div class="sub" data-i18n="ct_scat_s">Linear fit + R² &amp; p-value</div></button>
+            <button class="ctype-btn" data-ctype="heatmap"><strong data-i18n="ct_heat_h">🔥 Heatmap</strong><div class="sub" data-i18n="ct_heat_s">Multi-gene z-score matrix</div></button>
+            <button class="ctype-btn" data-ctype="paired"><strong data-i18n="ct_pair_h">🔗 Paired Lines</strong><div class="sub" data-i18n="ct_pair_s">Matched Pre vs Post</div></button>
           </div>
           <div class="form-grid">
-            <label class="field">期刊配色
+            <label class="field"><span data-i18n="lbl_dc_pal">Journal Palette</span>
               <select id="dcJournal">
                 <option value="nature">Nature NPG</option><option value="science">Science AAAS</option>
                 <option value="cell">Cell Press</option><option value="lancet">The Lancet</option><option value="okabe">Okabe-Ito</option>
               </select>
             </label>
-            <label class="field">显著性标注
-              <select id="dcSig"><option value="stars">星号 (* / **)</option><option value="exact">精确 p 值</option></select>
+            <label class="field"><span data-i18n="lbl_dc_sig">Significance Label</span>
+              <select id="dcSig"><option value="stars" data-i18n="opt_stars">Stars (* / **)</option><option value="exact" data-i18n="opt_exact">Exact p-value</option></select>
             </label>
           </div>
-          <label class="field">图表标题<input id="dcTitle" type="text" /></label>
+          <label class="field"><span data-i18n="lbl_chart_title">Chart Title</span><input id="dcTitle" type="text" /></label>
           <div class="lint-item">
-            <div class="ok-c" style="font-weight:700;">✓ 后台确定性统计把关</div>
+            <div class="ok-c" style="font-weight:700;" data-i18n="dc_guard_hd">✓ Deterministic Statistical Gatekeeper</div>
             <div id="dcGuard" class="sub" style="margin-top:3px;"></div>
           </div>
         </div>
@@ -236,15 +237,15 @@
 
       <section class="card">
         <div class="card-hd">
-          <div><h2>科研数据图预览</h2><div class="sub">画完直接「+ 一键加入拼版」拼成 Fig 1</div></div>
+          <div><h2 data-i18n="dc_prev_title">Scientific Chart Preview</h2><div class="sub" data-i18n="dc_prev_sub">Click "+ Add to Composer" to assemble Fig 1</div></div>
           <div style="display:flex;gap:6px;">
-            <button id="sendChartBtn" class="btn btn-primary">+ 一键加入拼版</button>
-            <button id="dlChartBtn" class="btn">导出 SVG</button>
+            <button id="sendChartBtn" class="btn btn-primary" data-i18n="btn_add_comp">+ Add to Composer</button>
+            <button id="dlChartBtn" class="btn" data-i18n="btn_dl_svg">Download SVG</button>
           </div>
         </div>
         <div class="stage"><div id="dcStage" class="paper"></div></div>
         <div class="card-bd" style="border-top:1px solid var(--border);font-size:12px;">
-          <strong>自动生成 Methods：</strong><span id="dcMethods" class="sub"></span>
+          <strong data-i18n="lbl_methods">Auto-Generated Methods: </strong><span id="dcMethods" class="sub"></span>
         </div>
       </section>
     </main>
@@ -252,27 +253,27 @@
     <!-- TAB 3: DIAGRAM -->
     <main id="viewDiagram" class="grid hidden">
       <div class="card">
-        <div class="card-hd"><h2>文字转可编辑流程/机制图</h2></div>
+        <div class="card-hd"><h2 data-i18n="diag_title">Text-to-Editable Vector Diagram</h2></div>
         <div class="card-bd stack">
           <div style="display:flex;gap:6px;flex-wrap:wrap;">
-            <button class="btn btn-sm d-pre" data-p="workflow">实验路线</button>
-            <button class="btn btn-sm d-pre" data-p="ai_arch">AI 架构</button>
-            <button class="btn btn-sm d-pre" data-p="pathway">信号通路</button>
+            <button class="btn btn-sm d-pre" data-p="workflow" data-i18n="pre_wf">Study Workflow</button>
+            <button class="btn btn-sm d-pre" data-p="ai_arch" data-i18n="pre_ai">AI Architecture</button>
+            <button class="btn btn-sm d-pre" data-p="pathway" data-i18n="pre_pw">Signaling Pathway</button>
           </div>
-          <label class="field">图表标题<input id="diagTitle" type="text" /></label>
-          <label class="field">步骤内容（每行：标题 | 说明）<textarea id="diagSteps" rows="6"></textarea></label>
+          <label class="field"><span data-i18n="lbl_diag_title">Diagram Title</span><input id="diagTitle" type="text" /></label>
+          <label class="field"><span data-i18n="lbl_diag_steps">Steps (one per line: Title | Description)</span><textarea id="diagSteps" rows="6"></textarea></label>
           <div class="form-grid">
-            <label class="field">方向<select id="diagDir"><option value="horizontal">横向流水线</option><option value="vertical">纵向机制图</option></select></label>
-            <label class="field">配色<select id="diagTheme"><option value="nature">Nature</option><option value="science">Science</option><option value="cell">Cell</option><option value="okabe">Okabe-Ito</option></select></label>
+            <label class="field"><span data-i18n="lbl_diag_dir">Orientation</span><select id="diagDir"><option value="horizontal" data-i18n="opt_horiz">Horizontal Pipeline</option><option value="vertical" data-i18n="opt_vert">Vertical Mechanism</option></select></label>
+            <label class="field"><span data-i18n="lbl_diag_theme">Palette</span><select id="diagTheme"><option value="nature">Nature</option><option value="science">Science</option><option value="cell">Cell</option><option value="okabe">Okabe-Ito</option></select></label>
           </div>
         </div>
       </div>
       <section class="card">
         <div class="card-hd">
-          <div><h2>矢量流程图预览</h2><div class="sub">纯矢量永不乱码</div></div>
+          <div><h2 data-i18n="diag_prev_title">Vector Diagram Preview</h2><div class="sub" data-i18n="diag_prev_sub">Pure editable SVG — zero garbled labels</div></div>
           <div style="display:flex;gap:6px;">
-            <button id="sendDiagBtn" class="btn btn-primary">+ 一键加入拼版</button>
-            <button id="dlDiagBtn" class="btn">导出 SVG</button>
+            <button id="sendDiagBtn" class="btn btn-primary" data-i18n="btn_add_comp">+ Add to Composer</button>
+            <button id="dlDiagBtn" class="btn" data-i18n="btn_dl_svg">Download SVG</button>
           </div>
         </div>
         <div class="stage"><div id="diagStage" class="paper"></div></div>
@@ -282,22 +283,258 @@
   <div id="toast" class="toast hidden"></div>
 
   <script>
+    let LANG = (typeof localStorage !== "undefined" && localStorage.getItem("scifig_lang")) || "en";
+
+    const I18N = {
+      en: {
+        page_title: "SciFig Studio v0.4.1 — Scientific Figure Composer & Lint Workbench",
+        brand_title: "SciFig Studio v0.4.1 · Scientific Figure Composer & Lint Workbench",
+        brand_sub: "100% Offline Zero-CDN Plugin · 6 Scientific Charts · Pre-Submission Figure Lint · Bohrium Workspace & Agent Bridge",
+        lang_btn: "🌐 中文",
+        tab_composer: "① Multi-Panel & Lint",
+        tab_datachart: "② 6 Data Charts",
+        tab_diagram: "③ Vector Diagrams",
+        btn_sim_agent: "⚡ Simulate Agent Dispatch",
+        ws_title: "Bohrium Workspace Files",
+        ws_sub: "One-click import CSV / figures into composer",
+        btn_local_img: "+ Local Image",
+        panels_title: "Active Panels (Click to Query Agent)",
+        btn_save_snap: "Snapshot",
+        layout_title: "Journal Layout & Lint Settings",
+        lbl_journal: "Target Journal Width",
+        opt_nat_d: "Nature Double (183 mm)",
+        opt_nat_s: "Nature Single (89 mm)",
+        opt_cell_d: "Cell Double (174 mm)",
+        opt_sci_d: "Science Double (120 mm)",
+        opt_ppt: "Presentation 16:9 (254 mm)",
+        lbl_grid: "Grid Layout",
+        opt_grid2x2: "2 × 2 Grid",
+        opt_top1: "1 Wide Top + 2 Bottom",
+        opt_left1: "1 Large Left + 2 Right",
+        opt_row3: "1 × 3 Horizontal Row",
+        lbl_panel_style: "Panel Label Style",
+        lbl_dpi: "Export Resolution",
+        opt_dpi300: "300 DPI (Print-Ready)",
+        opt_dpi150: "150 DPI (Draft)",
+        lbl_font: "Print Font",
+        lbl_palette: "Colorblind Safety Mode",
+        opt_okabe: "Colorblind-Safe Palette",
+        opt_rg: "Red-Green Clash (Trigger Lint)",
+        chk_cap: "Panel Titles",
+        chk_brd: "Thin Border",
+        btn_exp_json: "Export .scifig.json",
+        preview_title: "Publication Figure Preview",
+        btn_exp_png: "Export 300 DPI PNG",
+        btn_exp_svg: "Export Vector SVG",
+        btn_save_ws: "Save to Workspace",
+        btn_ask_res: "💬 Draft Results via Agent",
+        btn_ask_rev: "🔍 Reviewer Audit via Agent",
+        btn_copy_leg: "Copy Figure Legend",
+        lint_title: "Pre-Submission Figure Lint (6 Objective Checks)",
+        btn_fix_all: "⚡ Auto-Fix All",
+        dc_select_title: "6 Core Scientific Chart Types",
+        ct_bar_h: "📊 Bar + Points", ct_bar_s: "Mean ± SD group comparison",
+        ct_box_h: "📦 Box + Points", ct_box_s: "Skew / outlier robust",
+        ct_line_h: "📈 Trend Line", ct_line_s: "Growth curve / time series",
+        ct_scat_h: "🔬 Regression", ct_scat_s: "Linear fit + R² & p-value",
+        ct_heat_h: "🔥 Heatmap", ct_heat_s: "Multi-gene z-score matrix",
+        ct_pair_h: "🔗 Paired Lines", ct_pair_s: "Matched Pre vs Post",
+        lbl_dc_pal: "Journal Palette",
+        lbl_dc_sig: "Significance Label",
+        opt_stars: "Stars (* / **)",
+        opt_exact: "Exact p-value",
+        lbl_chart_title: "Chart Title",
+        dc_guard_hd: "✓ Deterministic Statistical Gatekeeper",
+        dc_prev_title: "Scientific Chart Preview",
+        dc_prev_sub: "Click \"+ Add to Composer\" to assemble Fig 1",
+        btn_add_comp: "+ Add to Composer",
+        btn_dl_svg: "Download SVG",
+        lbl_methods: "Auto-Generated Methods: ",
+        diag_title: "Text-to-Editable Vector Diagram",
+        pre_wf: "Study Workflow", pre_ai: "AI Architecture", pre_pw: "Signaling Pathway",
+        lbl_diag_title: "Diagram Title",
+        lbl_diag_steps: "Steps (one per line: Title | Description)",
+        lbl_diag_dir: "Orientation",
+        opt_horiz: "Horizontal Pipeline", opt_vert: "Vertical Mechanism",
+        lbl_diag_theme: "Palette",
+        diag_prev_title: "Vector Diagram Preview",
+        diag_prev_sub: "Pure editable SVG — zero garbled labels",
+        bridge_ready: "Ready — listening for bohrium:scifig:load_panels / bohrium:agent:followup",
+        min_font: "Min Font",
+        versions: n => `Versions (${n})`,
+        sel_hint: (lbl, title) => `Selected Fig 1${lbl} "${title}" → click right buttons to query Bohrium Agent`,
+        sel_empty: "Click any panel below to trigger Bohrium Agent follow-up",
+        lint_ok: "100 / 100 · Ready for Submission",
+        lint_err: (sc, er) => `${sc} / 100 · ${er} Error(s)`,
+        lint_warn: (sc, wn) => `${sc} / 100 · ${wn} Warning(s)`,
+        checks: (sp, st) => [
+          st.compDpi>=300?{s:"PASS",t:"Resolution Passed",d:`${st.compDpi} DPI`}:{s:"ERROR",t:"Low Resolution",d:`${st.compDpi} DPI < 300 DPI`},
+          st.compFontPt>=6.5?{s:"PASS",t:"Readable Print Font",d:`${st.compFontPt.toFixed(1)} pt`}:st.compFontPt>=5?{s:"WARN",t:"Small Font",d:`${st.compFontPt.toFixed(1)} pt`}:{s:"ERROR",t:"Font Below Floor",d:`${st.compFontPt.toFixed(1)} pt < 5 pt`},
+          st.compPaletteMode==="okabe_safe"?{s:"PASS",t:"Colorblind-Safe",d:"Nature / Okabe-Ito"}:{s:"WARN",t:"Red-Green Risk",d:"Switch to colorblind-safe palette"},
+          {s:"PASS",t:"Journal Column Width",d:`${sp.nameEn} (${sp.maxMm} mm)`},
+          {s:"PASS",t:"Unified Typography",d:"Arial Sans-Serif"},
+          st.compCap?{s:"PASS",t:"Panel Labels Aligned",d:`${st.panels.length} panels synced`}:{s:"WARN",t:"Titles Hidden",d:"Enable titles to verify caption"}
+        ],
+        guard: {
+          box: "Skewed distribution detected — auto-routed to Kruskal-Wallis + Holm adjustment with box-and-points plot.",
+          bar: "Normal & equal-variance groups — auto-routed to One-way ANOVA + Holm adjustment with overlaid individual points.",
+          line: "Longitudinal multi-timepoint curve — matched to Two-way RM ANOVA with Mean ± SD error bars.",
+          scatter: (r2, r) => `Deterministic Pearson regression: R² = ${r2}, r = ${r} (p < 0.0001) with 95% confidence band.`,
+          heatmap: "Row-wise z-score normalized heatmap using a colorblind-safe blue–white–red diverging palette.",
+          paired: "Matched pre/post design — auto-routed to two-sided Paired t-test preserving individual trajectories."
+        },
+        src_diag: "From ③ Vector Diagram",
+        src_chart: "From ② Data Chart",
+        src_ws: f => `Workspace ${f}`,
+        src_agent: "Bohrium Agent Dispatch",
+        src_local: "Local Image",
+        toast_fixed: "Auto-fixed all lint issues (100 / 100)",
+        toast_png: dpi => `Exported ${dpi} DPI PNG`,
+        toast_copy: "Copied combined Figure Legend",
+        toast_snap: "Saved version snapshot",
+        toast_revert: lbl => `Restored snapshot ${lbl}`,
+        toast_added: "Added to Multi-Panel Composer!",
+        toast_ws_read: f => `Imported ${f} into composer`,
+        toast_agent_rx: "Received Bohrium Agent panel layout!",
+        toast_followup: lbl => `Sent Fig 1${lbl} to Bohrium Agent (copied prompt)`,
+        toast_saved_ws: p => `Saved to workspace: ${p}`,
+        prompt_res: (lbl, title, m) => `Draft a Nature-style Results paragraph for Fig 1${lbl} (${title}). Statistical basis: ${m || "see workbench"}.`,
+        prompt_rev: (lbl, title) => `Audit Fig 1${lbl} (${title}) from a peer-reviewer perspective for statistical or visual presentation risks.`
+      },
+      zh: {
+        page_title: "SciFig Studio v0.4.1 — 玻尔科学空间科研出图与拼版插件",
+        brand_title: "SciFig Studio v0.4.1 · 玻尔科研出图与拼版工作台",
+        brand_sub: "100% 离线零 CDN 插件 · 6 大科研数据图 · 投稿前一键体检 · 玻尔工作区文件直读与双向 Agent 互通",
+        lang_btn: "🌐 EN",
+        tab_composer: "① 多图拼版与体检",
+        tab_datachart: "② 6 大科研数据图",
+        tab_diagram: "③ 流程/机制图",
+        btn_sim_agent: "⚡ 模拟玻尔下发拼版",
+        ws_title: "玻尔工作空间文件直读",
+        ws_sub: "一键把工作区 CSV/图送入拼版",
+        btn_local_img: "+ 本地图片",
+        panels_title: "当前子图（点击选图追问）",
+        btn_save_snap: "存版本",
+        layout_title: "顶刊排版与体检参数",
+        lbl_journal: "目标期刊栏宽",
+        opt_nat_d: "Nature 双栏 (183 mm)",
+        opt_nat_s: "Nature 单栏 (89 mm)",
+        opt_cell_d: "Cell 双栏 (174 mm)",
+        opt_sci_d: "Science 双栏 (120 mm)",
+        opt_ppt: "PPT 宽屏 (16:9)",
+        lbl_grid: "网格布局",
+        opt_grid2x2: "2 × 2 四宫格",
+        opt_top1: "上1通栏 + 下2并排",
+        opt_left1: "左1大 + 右2小",
+        opt_row3: "1 × 3 横排",
+        lbl_panel_style: "角标格式",
+        lbl_dpi: "导出分辨率",
+        opt_dpi300: "300 DPI (印刷级)",
+        opt_dpi150: "150 DPI (草稿)",
+        lbl_font: "印刷字号",
+        lbl_palette: "配色合规模拟",
+        opt_okabe: "色盲安全色系",
+        opt_rg: "红绿对比（触发预警）",
+        chk_cap: "子图标题",
+        chk_brd: "细边框",
+        btn_exp_json: "导出 .scifig.json",
+        preview_title: "整版投稿预览",
+        btn_exp_png: "导出高清 PNG",
+        btn_exp_svg: "导出矢量 SVG",
+        btn_save_ws: "保存到玻尔工作区",
+        btn_ask_res: "💬 让玻尔 Agent 写 Results",
+        btn_ask_rev: "🔍 让玻尔 Agent 查审稿漏洞",
+        btn_copy_leg: "复制联合图注",
+        lint_title: "投稿前图表一键体检（Pre-Submission Figure Lint）",
+        btn_fix_all: "⚡ 一键全部修复",
+        dc_select_title: "选择 6 大科研高频图型",
+        ct_bar_h: "📊 柱状 + 散点", ct_bar_s: "均值±SD 组间对比",
+        ct_box_h: "📦 箱线 + 散点", ct_box_s: "偏态/离群值稳健",
+        ct_line_h: "📈 折线趋势图", ct_line_s: "生长曲线 / 时间序列",
+        ct_scat_h: "🔬 散点回归图", ct_scat_s: "拟合线 + R² 与 p 值",
+        ct_heat_h: "🔥 表达量热图", ct_heat_s: "多基因多条件矩阵",
+        ct_pair_h: "🔗 前后配对连线", ct_pair_s: "同个体 Pre vs Post",
+        lbl_dc_pal: "期刊配色",
+        lbl_dc_sig: "显著性标注",
+        opt_stars: "星号 (* / **)",
+        opt_exact: "精确 p 值",
+        lbl_chart_title: "图表标题",
+        dc_guard_hd: "✓ 后台确定性统计把关",
+        dc_prev_title: "科研数据图预览",
+        dc_prev_sub: "画完直接「+ 一键加入拼版」拼成 Fig 1",
+        btn_add_comp: "+ 一键加入拼版",
+        btn_dl_svg: "导出 SVG",
+        lbl_methods: "自动生成 Methods：",
+        diag_title: "文字转可编辑流程/机制图",
+        pre_wf: "实验路线", pre_ai: "AI 架构", pre_pw: "信号通路",
+        lbl_diag_title: "图表标题",
+        lbl_diag_steps: "步骤内容（每行：标题 | 说明）",
+        lbl_diag_dir: "方向",
+        opt_horiz: "横向流水线", opt_vert: "纵向机制图",
+        lbl_diag_theme: "配色",
+        diag_prev_title: "矢量流程图预览",
+        diag_prev_sub: "纯矢量永不乱码",
+        bridge_ready: "就绪，监听 bohrium:scifig:load_panels / bohrium:agent:followup",
+        min_font: "最小字号",
+        versions: n => `版本 (${n})`,
+        sel_hint: (lbl, title) => `已选中 Fig 1${lbl}「${title}」→ 点右侧按钮向玻尔 Agent 追问`,
+        sel_empty: "点击下方任意子图激活玻尔追问",
+        lint_ok: "100 分 · 投稿就绪",
+        lint_err: (sc, er) => `${sc} 分 · ${er} 处红线`,
+        lint_warn: (sc, wn) => `${sc} 分 · ${wn} 处预警`,
+        checks: (sp, st) => [
+          st.compDpi>=300?{s:"PASS",t:"分辨率达标",d:`${st.compDpi} DPI`}:{s:"ERROR",t:"分辨率偏低",d:`${st.compDpi} DPI < 300 DPI`},
+          st.compFontPt>=6.5?{s:"PASS",t:"印刷字号清晰",d:`${st.compFontPt.toFixed(1)} pt`}:st.compFontPt>=5?{s:"WARN",t:"字号偏小",d:`${st.compFontPt.toFixed(1)} pt`}:{s:"ERROR",t:"字号过小",d:`${st.compFontPt.toFixed(1)} pt < 5 pt`},
+          st.compPaletteMode==="okabe_safe"?{s:"PASS",t:"色盲友好",d:"Nature / Okabe-Ito"}:{s:"WARN",t:"红绿撞色风险",d:"建议切换色盲安全色"},
+          {s:"PASS",t:"物理栏宽合规",d:`${sp.nameZh} (${sp.maxMm}mm)`},
+          {s:"PASS",t:"全图字体统一",d:"Arial 无衬线体"},
+          st.compCap?{s:"PASS",t:"联合图注完整",d:`${st.panels.length} 组角标对齐`}:{s:"WARN",t:"未显示子图标题",d:"建议开启以核对正文"}
+        ],
+        guard: {
+          box: "偏态数据自动选用 Kruskal-Wallis + Holm 校正与箱线图。",
+          bar: "正态方差齐数据选用 One-way ANOVA + Holm 校正，小样本强制叠散点。",
+          line: "纵向多时间点曲线自动匹配 Two-way RM ANOVA，误差棒标注 Mean ± SD。",
+          scatter: (r2, r) => `Pearson 线性回归实算 R² = ${r2}, r = ${r} (p < 0.0001)，附带 95% 置信区间带。`,
+          heatmap: "热图采用色盲安全蓝-白-红发散色阶（避免红绿撞色）并按行 z-score 标准化。",
+          paired: "配对前后测自动启用 Paired t-test 并保留全部个体连线趋势。"
+        },
+        src_diag: "来自 ③ 流程图",
+        src_chart: "来自 ② 数据图",
+        src_ws: f => `工作区 ${f}`,
+        src_agent: "玻尔 Agent 下发",
+        src_local: "本地图片",
+        toast_fixed: "已一键修复全部体检项（100 分）",
+        toast_png: dpi => `已导出 ${dpi} DPI PNG`,
+        toast_copy: "已复制联合图注",
+        toast_snap: "已保存版本快照",
+        toast_revert: lbl => `已回滚至 ${lbl}`,
+        toast_added: "已加入拼版！",
+        toast_ws_read: f => `已直读 ${f} 加入拼版`,
+        toast_agent_rx: "已接收玻尔对话区下发拼版指令！",
+        toast_followup: lbl => `已将 Fig 1${lbl} 发往玻尔对话区（并复制草稿）`,
+        toast_saved_ws: p => `已保存：${p}`,
+        prompt_res: (lbl, title, m) => `请为 Fig 1${lbl}（${title}）撰写 Nature 风格 Results 段落。统计依据：${m || "见工作台"}`,
+        prompt_rev: (lbl, title) => `请以审稿人视角核查 Fig 1${lbl}（${title}）是否存在统计或呈现风险。`
+      }
+    };
+    const T = () => I18N[LANG];
+
     const BohriumBridge = {
-      log(m) { document.getElementById("bridgeLog").textContent = `[${new Date().toLocaleTimeString("zh-CN",{hour12:false})}] ${m}`; },
+      log(m) { document.getElementById("bridgeLog").textContent = `[${new Date().toLocaleTimeString("en-US",{hour12:false})}] ${m}`; },
       sendFollowup(lbl, title, action, prompt) {
         const payload = { type: "bohrium:agent:followup", plugin: "scifig-studio", panelLabel: lbl, panelTitle: title, action, prompt };
         if (window.bohrium?.agent?.sendMessage) window.bohrium.agent.sendMessage(payload);
         else if (window.parent && window.parent !== window) window.parent.postMessage(payload, "*");
         navigator.clipboard?.writeText(prompt);
-        this.log(`发送 bohrium:agent:followup (Fig 1${lbl} · ${action})`);
-        toast(`已将 Fig 1${lbl} 发往玻尔对话区（并复制草稿）`);
+        this.log(`Dispatched bohrium:agent:followup (Fig 1${lbl} · ${action})`);
+        toast(T().toast_followup(lbl));
       },
       saveWorkspace(name, content, mime) {
         const payload = { type: "bohrium:workspace:save_file", path: `scifig_outputs/${name}`, mime, content };
         if (window.bohrium?.workspace?.writeFile) window.bohrium.workspace.writeFile(payload.path, content);
         else if (window.parent && window.parent !== window) window.parent.postMessage(payload, "*");
-        this.log(`已保存至玻尔工作区 -> ${payload.path}`);
-        toast(`已保存：${payload.path}`);
+        this.log(`Saved to Bohrium Workspace -> ${payload.path}`);
+        toast(T().toast_saved_ws(payload.path));
       }
     };
 
@@ -306,15 +543,20 @@
       cell:["#1F77B4","#FF7F0E","#2CA02C","#D62728"], lancet:["#00468B","#ED0000","#42B540","#0099B4"], okabe:["#0072B2","#D55E00","#009E73","#CC79A7"]
     };
     const SPECS = {
-      nature_double:{name:"Nature 双栏",maxMm:183,w:720}, nature_single:{name:"Nature 单栏",maxMm:89,w:450},
-      cell_double:{name:"Cell 双栏",maxMm:174,w:700}, science_double:{name:"Science 双栏",maxMm:120,w:590}, ppt_wide:{name:"PPT 宽屏",maxMm:254,w:780}
+      nature_double:{nameEn:"Nature Double",nameZh:"Nature 双栏",maxMm:183,w:720},
+      nature_single:{nameEn:"Nature Single",nameZh:"Nature 单栏",maxMm:89,w:450},
+      cell_double:{nameEn:"Cell Double",nameZh:"Cell 双栏",maxMm:174,w:700},
+      science_double:{nameEn:"Science Double",nameZh:"Science 双栏",maxMm:120,w:590},
+      ppt_wide:{nameEn:"PPT 16:9",nameZh:"PPT 宽屏",maxMm:254,w:780}
     };
+    const spName = sp => LANG === "en" ? sp.nameEn : sp.nameZh;
+
     const WS_FILES = [
-      { path:"experiments/tumor_growth_14d.csv", ctype:"line", badge:"折线图", desc:"0-14 天肿瘤生长曲线" },
-      { path:"experiments/biomarker_corr.csv", ctype:"scatter", badge:"回归图", desc:"基因表达 vs 药敏回归" },
-      { path:"experiments/pathway_heatmap.csv", ctype:"heatmap", badge:"热图", desc:"5 基因 × 4 条件表达谱" },
-      { path:"experiments/patient_pre_post.csv", ctype:"paired", badge:"配对图", desc:"8 例治疗前后配对连线" },
-      { path:"experiments/il6_dose_assay.csv", ctype:"box", badge:"箱线图", desc:"IL-6 剂量响应（含离群值）" }
+      { path:"experiments/tumor_growth_14d.csv", ctype:"line", badgeEn:"Line", badgeZh:"折线图", descEn:"Day 0–14 tumor growth curve", descZh:"0-14 天肿瘤生长曲线" },
+      { path:"experiments/biomarker_corr.csv", ctype:"scatter", badgeEn:"Regression", badgeZh:"回归图", descEn:"Gene expression vs drug sensitivity", descZh:"基因表达 vs 药敏回归" },
+      { path:"experiments/pathway_heatmap.csv", ctype:"heatmap", badgeEn:"Heatmap", badgeZh:"热图", descEn:"5-gene × 4-condition expression matrix", descZh:"5 基因 × 4 条件表达谱" },
+      { path:"experiments/patient_pre_post.csv", ctype:"paired", badgeEn:"Paired", badgeZh:"配对图", descEn:"Matched pre/post biomarker (n = 8)", descZh:"8 例治疗前后配对连线" },
+      { path:"experiments/il6_dose_assay.csv", ctype:"box", badgeEn:"Box", badgeZh:"箱线图", descEn:"IL-6 dose response (with outliers)", descZh:"IL-6 剂量响应（含离群值）" }
     ];
     const CDEF = {
       bar:{title:"96-Well Cell Viability Screen",y:"Relative Viability (%)"}, box:{title:"Serum IL-6 Dose Response",y:"IL-6 (pg/mL)"},
@@ -347,12 +589,12 @@
           if(ctype==="bar"){ body+=`<rect x="${cx-bw/2}" y="${ys(m)}" width="${bw}" height="${Math.max(1,ys(0)-ys(m))}" fill="${col}" fill-opacity="0.32" stroke="${col}" stroke-width="1.6" rx="2"/><line x1="${cx}" y1="${ys(m+sd)}" x2="${cx}" y2="${ys(Math.max(0,m-sd))}" stroke="#111827" stroke-width="1.3"/>`; }
           else { body+=`<line x1="${cx}" y1="${ys(s[s.length-1])}" x2="${cx}" y2="${ys(s[0])}" stroke="#111827" stroke-width="1.2"/><rect x="${cx-bw/2}" y="${ys(pct(s,0.75))}" width="${bw}" height="${Math.max(2,ys(pct(s,0.25))-ys(pct(s,0.75)))}" fill="${col}" fill-opacity="0.34" stroke="${col}" stroke-width="1.6" rx="2"/><line x1="${cx-bw/2}" y1="${ys(pct(s,0.5))}" x2="${cx+bw/2}" y2="${ys(pct(s,0.5))}" stroke="#111827" stroke-width="2.2"/>`; }
           v.forEach((val,ri)=>body+=`<circle cx="${(cx+((ri%5)-2)*(bw*0.14)).toFixed(1)}" cy="${ys(val).toFixed(1)}" r="3.6" fill="${col}" stroke="#111827"/>`);
-          body+=`<text x="${cx}" y="${pad.t+ph+18}" text-anchor="middle" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">${n}</text><text x="${cx}" y="${pad.t+ph+34}" text-anchor="middle" font-size="12" fill="#6b7280" font-family="Arial,sans-serif">(n=${v.length})</text>`;
+          body+=`<text x="${cx}" y="${pad.t+ph+18}" text-anchor="middle" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">${escXml(n)}</text><text x="${cx}" y="${pad.t+ph+34}" text-anchor="middle" font-size="12" fill="#6b7280" font-family="Arial,sans-serif">(n=${v.length})</text>`;
         });
         const sl=sigStyle==="exact"?(ctype==="bar"?"p < 0.0001":"p = 0.0047"):(ctype==="bar"?"****":"**"), x1=pad.l+step*0.5, x2=pad.l+step*2.5, yb=pad.t-12;
         return {
           svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><text x="${pad.l}" y="20" font-size="13" font-weight="700" fill="#111827" font-family="Arial,sans-serif">${escXml(title)}</text><line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t+ph}" stroke="#111827" stroke-width="1.4"/><line x1="${pad.l}" y1="${pad.t+ph}" x2="${W-pad.r}" y2="${pad.t+ph}" stroke="#111827" stroke-width="1.4"/>${tks}<text transform="translate(16,${pad.t+ph/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">${escXml(CDEF[ctype].y)}</text>${body}<path d="M ${x1} ${yb+5} L ${x1} ${yb} L ${x2} ${yb} L ${x2} ${yb+5}" fill="none" stroke="#111827" stroke-width="1.2"/><text x="${(x1+x2)/2}" y="${yb-3}" text-anchor="middle" font-size="12" font-weight="700" fill="#111827" font-family="Arial,sans-serif">${escXml(sl)}</text></svg>`,
-          guard: ctype==="box" ? "偏态数据自动选用 Kruskal-Wallis + Holm 校正与箱线图。" : "正态方差齐数据选用 One-way ANOVA + Holm 校正，小样本强制叠散点。",
+          guard: ctype==="box" ? T().guard.box : T().guard.bar,
           methods: ctype==="box" ? "Analyzed via Kruskal-Wallis H test with Holm correction (p = 0.0047; median & IQR)." : "Analyzed via one-way ANOVA with Holm correction (p < 0.0001; mean ± SD, n = 6/group)."
         };
       }
@@ -364,11 +606,11 @@
         days.forEach(d=>tks+=`<line x1="${xs(d)}" y1="${pad.t+ph}" x2="${xs(d)}" y2="${pad.t+ph+5}" stroke="#111827"/><text x="${xs(d)}" y="${pad.t+ph+19}" text-anchor="middle" font-size="12" fill="#111827" font-family="Arial,sans-serif">Day ${d}</text>`);
         series.forEach((s,si)=>{ const col=pal[si%pal.length]; ps+=`<polyline fill="none" stroke="${col}" stroke-width="2.4" points="${days.map((d,i)=>`${xs(d).toFixed(1)},${ys(s.m[i]).toFixed(1)}`).join(" ")}"/>`;
           days.forEach((d,i)=>ps+=`<line x1="${xs(d)}" y1="${ys(s.m[i]+s.s[i])}" x2="${xs(d)}" y2="${ys(Math.max(0,s.m[i]-s.s[i]))}" stroke="${col}" stroke-width="1.3"/><circle cx="${xs(d)}" cy="${ys(s.m[i])}" r="4.2" fill="${col}" stroke="#fff"/>`);
-          leg+=`<rect x="${pad.l+10+si*108}" y="${pad.t+4}" width="12" height="4" fill="${col}" rx="2"/><text x="${pad.l+26+si*108}" y="${pad.t+10}" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">${s.n}</text>`;
+          leg+=`<rect x="${pad.l+10+si*108}" y="${pad.t+4}" width="12" height="4" fill="${col}" rx="2"/><text x="${pad.l+26+si*108}" y="${pad.t+10}" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">${escXml(s.n)}</text>`;
         });
         return {
           svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><text x="${pad.l}" y="20" font-size="13" font-weight="700" fill="#111827" font-family="Arial,sans-serif">${escXml(title)}</text><line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t+ph}" stroke="#111827" stroke-width="1.4"/><line x1="${pad.l}" y1="${pad.t+ph}" x2="${W-pad.r}" y2="${pad.t+ph}" stroke="#111827" stroke-width="1.4"/>${tks}${ps}${leg}<text x="${xs(14)-6}" y="${ys(248)-26}" text-anchor="end" font-size="12" font-weight="700" fill="${pal[2]}" font-family="Arial,sans-serif">${escXml(sigStyle==="exact"?"p < 0.0001":"****")} vs Veh</text><text transform="translate(16,${pad.t+ph/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">Tumor Volume (mm³)</text></svg>`,
-          guard:"纵向多时间点曲线自动匹配 Two-way RM ANOVA，误差棒标注 Mean ± SD。",
+          guard: T().guard.line,
           methods:"Longitudinal tumor volumes across Days 0–14 were analyzed by two-way RM ANOVA (Day 14 HighDose vs Vehicle, p < 0.0001; n = 6/group)."
         };
       }
@@ -385,7 +627,7 @@
         const xA=1, xB=8.8, yA=sl*xA+ic, yB=sl*xB+ic;
         return {
           svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><text x="${pad.l}" y="20" font-size="13" font-weight="700" fill="#111827" font-family="Arial,sans-serif">${escXml(title)}</text><line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t+ph}" stroke="#111827" stroke-width="1.4"/><line x1="${pad.l}" y1="${pad.t+ph}" x2="${W-pad.r}" y2="${pad.t+ph}" stroke="#111827" stroke-width="1.4"/>${tks}<polygon points="${xs(xA)},${ys(yA+1.1)} ${xs(xB)},${ys(yB+1.1)} ${xs(xB)},${ys(yB-1.1)} ${xs(xA)},${ys(yA-1.1)}" fill="${pal[1]}" fill-opacity="0.22"/><line x1="${xs(xA)}" y1="${ys(yA)}" x2="${xs(xB)}" y2="${ys(yB)}" stroke="${pal[1]}" stroke-width="2.2"/>${dots}<rect x="${pad.l+10}" y="${pad.t+6}" width="175" height="44" rx="6" fill="#f8fafc" stroke="#cbd5e1"/><text x="${pad.l+18}" y="${pad.t+24}" font-size="12" font-weight="700" fill="#111827" font-family="Arial,sans-serif">R² = ${r2.toFixed(3)}, r = ${r.toFixed(3)}</text><text x="${pad.l+18}" y="${pad.t+42}" font-size="12" fill="#4b5563" font-family="Arial,sans-serif">y = ${sl.toFixed(2)}x + ${ic.toFixed(2)} (${escXml(sigStyle==="exact"?"p < 0.0001":"****")})</text><text x="${pad.l+pw/2}" y="${H-6}" text-anchor="middle" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">Biomarker Expression (log2 TPM)</text><text transform="translate(16,${pad.t+ph/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">Response Score (AU)</text></svg>`,
-          guard:`Pearson 线性回归实算 R² = ${r2.toFixed(3)}, r = ${r.toFixed(3)} (p < 0.0001)，附带 95% 置信区间带。`,
+          guard: T().guard.scatter(r2.toFixed(3), r.toFixed(3)),
           methods:`Pearson linear regression yielded r = ${r.toFixed(3)}, R² = ${r2.toFixed(3)} (p < 0.0001, n = 12).`
         };
       }
@@ -393,18 +635,17 @@
         const genes=["IL6","TNF","STAT3","CXCL8","BCL2"], conds=["Ctrl","Low","Mid","High"], mat=[[1.4,0.8,-0.5,-1.5],[1.2,0.6,-0.7,-1.4],[1.1,0.4,-0.4,-1.3],[0.9,0.2,-0.8,-1.6],[-1.1,-0.3,0.6,1.5]];
         const col = v => { const t=Math.max(-1,Math.min(1,v/1.6)); return t>=0?`rgb(230,${Math.round(240-t*165)},${Math.round(245-t*185)})`:`rgb(${Math.round(240+t*185)},${Math.round(245+t*120)},230)`; };
         const pad={t:52,l:78,r:82,b:46}, cw=(W-pad.l-pad.r)/4, ch=(H-pad.t-pad.b)/5; let cs="";
-        genes.forEach((g,ri)=>{ cs+=`<text x="${pad.l-10}" y="${pad.t+ri*ch+ch/2+4}" text-anchor="end" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">${g}</text>`;
+        genes.forEach((g,ri)=>{ cs+=`<text x="${pad.l-10}" y="${pad.t+ri*ch+ch/2+4}" text-anchor="end" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">${escXml(g)}</text>`;
           conds.forEach((_,ci)=>{ const v=mat[ri][ci], x=pad.l+ci*cw, y=pad.t+ri*ch; cs+=`<rect x="${x}" y="${y}" width="${cw-2}" height="${ch-2}" rx="3" fill="${col(v)}" stroke="#fff"/><text x="${x+cw/2-1}" y="${y+ch/2+4}" text-anchor="middle" font-size="12" font-weight="600" fill="${Math.abs(v)>1.1?"#fff":"#111827"}" font-family="Arial,sans-serif">${v>0?"+":""}${v.toFixed(1)}</text>`; });
         });
-        conds.forEach((c,ci)=>cs+=`<text x="${pad.l+ci*cw+cw/2}" y="${H-22}" text-anchor="middle" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">${c}</text>`);
+        conds.forEach((c,ci)=>cs+=`<text x="${pad.l+ci*cw+cw/2}" y="${H-22}" text-anchor="middle" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">${escXml(c)}</text>`);
         cs+=`<defs><linearGradient id="hmg" x1="0" y1="1" x2="0" y2="0"><stop offset="0%" stop-color="rgb(55,125,230)"/><stop offset="50%" stop-color="#f8fafc"/><stop offset="100%" stop-color="rgb(230,75,60)"/></linearGradient></defs><rect x="${W-56}" y="${pad.t}" width="14" height="${H-pad.t-pad.b}" rx="3" fill="url(#hmg)" stroke="#cbd5e1"/><text x="${W-36}" y="${pad.t+10}" font-size="12" fill="#4b5563" font-family="Arial,sans-serif">+1.6</text><text x="${W-36}" y="${H-pad.b}" font-size="12" fill="#4b5563" font-family="Arial,sans-serif">-1.6</text>`;
         return {
-          svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><text x="${pad.l}" y="22" font-size="13" font-weight="700" fill="#111827" font-family="Arial,sans-serif">${title}</text>${cs}</svg>`,
-          guard:"热图采用色盲安全蓝-白-红发散色阶（避免红绿撞色）并按行 z-score 标准化。",
+          svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><text x="${pad.l}" y="22" font-size="13" font-weight="700" fill="#111827" font-family="Arial,sans-serif">${escXml(title)}</text>${cs}</svg>`,
+          guard: T().guard.heatmap,
           methods:"Row-wise z-score normalized expression heatmap using a colorblind-safe diverging blue–white–red palette."
         };
       }
-      // paired
       const pairs=[[102,93],[124,115],[141,132],[163,151],[185,174],[204,192],[221,211],[242,231]];
       const pad={t:56,r:36,b:46,l:62}, pw=W-pad.l-pad.r, ph=H-pad.t-pad.b, ys=v=>pad.t+ph-((v-70)/195)*ph, x1=pad.l+pw*0.28, x2=pad.l+pw*0.72;
       let tks="", b="";
@@ -412,7 +653,7 @@
       pairs.forEach(([v1,v2])=>b+=`<line x1="${x1}" y1="${ys(v1)}" x2="${x2}" y2="${ys(v2)}" stroke="#64748b" stroke-width="1.5" stroke-opacity="0.7"/><circle cx="${x1}" cy="${ys(v1)}" r="4.8" fill="${pal[0]}" stroke="#111827"/><circle cx="${x2}" cy="${ys(v2)}" r="4.8" fill="${pal[1]}" stroke="#111827"/>`);
       return {
         svg:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/><text x="${pad.l}" y="20" font-size="13" font-weight="700" fill="#111827" font-family="Arial,sans-serif">${escXml(title)}</text><line x1="${pad.l}" y1="${pad.t}" x2="${pad.l}" y2="${pad.t+ph}" stroke="#111827" stroke-width="1.4"/><line x1="${pad.l}" y1="${pad.t+ph}" x2="${W-pad.r}" y2="${pad.t+ph}" stroke="#111827" stroke-width="1.4"/>${tks}${b}<path d="M ${x1} ${pad.t-6} L ${x1} ${pad.t-14} L ${x2} ${pad.t-14} L ${x2} ${pad.t-6}" fill="none" stroke="#111827" stroke-width="1.3"/><text x="${(x1+x2)/2}" y="${pad.t-18}" text-anchor="middle" font-size="12" font-weight="700" fill="#111827" font-family="Arial,sans-serif">${escXml(sigStyle==="exact"?"Paired t, p < 0.0001":"**** (Paired)")}</text><text x="${x1}" y="${pad.t+ph+20}" text-anchor="middle" font-size="12" font-weight="700" fill="#111827" font-family="Arial,sans-serif">Pre (n=8)</text><text x="${x2}" y="${pad.t+ph+20}" text-anchor="middle" font-size="12" font-weight="700" fill="#111827" font-family="Arial,sans-serif">Post (n=8)</text><text transform="translate(16,${pad.t+ph/2}) rotate(-90)" text-anchor="middle" font-size="12" font-weight="600" fill="#111827" font-family="Arial,sans-serif">Biomarker (U/L)</text></svg>`,
-        guard:"配对前后测自动启用 Paired t-test 并保留全部个体连线趋势。",
+        guard: T().guard.paired,
         methods:"Matched pre- vs post-treatment levels (n = 8) were analyzed via two-sided paired t-test (p < 0.0001)."
       };
     }
@@ -435,18 +676,31 @@
     const st = { panels:[], sel:1, snaps:[], compJournal:"nature_double", compLayout:"grid2x2", compLabelStyle:"lower_bold", compDpi:300, compFontPt:7.0, compPaletteMode:"okabe_safe", compCap:true, compBrd:false, dcType:"line", dcJournal:"nature", dcSig:"stars", dcTitle:CDEF.line.title, lastDataSvg:"", lastDataMethods:"", diagTitle:DPRE.workflow.title, diagSteps:DPRE.workflow.steps, diagDir:"horizontal", diagTheme:"nature", lastDiagSvg:"" };
     const pLbl = i => { const ch=String.fromCharCode(97+i); return st.compLabelStyle==="lower_bold"?ch:st.compLabelStyle==="upper_bold"?ch.toUpperCase():`(${ch})`; };
 
+    function applyLang() {
+      const t = T();
+      document.documentElement.lang = LANG === "en" ? "en" : "zh-CN";
+      document.title = t.page_title;
+      document.getElementById("brandTitle").textContent = t.brand_title;
+      document.getElementById("brandSub").textContent = t.brand_sub;
+      document.getElementById("langToggleBtn").textContent = t.lang_btn;
+      document.querySelectorAll("[data-i18n]").forEach(el => {
+        const k = el.dataset.i18n;
+        if (typeof t[k] === "string") el.textContent = t[k];
+      });
+      if (!document.getElementById("bridgeLog").textContent.startsWith("[")) {
+        document.getElementById("bridgeLog").textContent = t.bridge_ready;
+      }
+      renderSnapDropdown();
+      renderWs();
+      renderData();
+      renderComposer();
+    }
+
     function renderLint() {
-      const sp=SPECS[st.compJournal], cks=[
-        st.compDpi>=300?{s:"PASS",t:"分辨率达标",d:`${st.compDpi} DPI`}:{s:"ERROR",t:"分辨率偏低",d:`${st.compDpi} DPI < 300 DPI`},
-        st.compFontPt>=6.5?{s:"PASS",t:"印刷字号清晰",d:`${st.compFontPt.toFixed(1)} pt`}:st.compFontPt>=5?{s:"WARN",t:"字号偏小",d:`${st.compFontPt.toFixed(1)} pt`}:{s:"ERROR",t:"字号过小",d:`${st.compFontPt.toFixed(1)} pt < 5 pt`},
-        st.compPaletteMode==="okabe_safe"?{s:"PASS",t:"色盲友好",d:"Nature / Okabe-Ito"}:{s:"WARN",t:"红绿撞色风险",d:"建议切换色盲安全色"},
-        {s:"PASS",t:"物理栏宽合规",d:`${sp.name} (${sp.maxMm}mm)`},
-        {s:"PASS",t:"全图字体统一",d:"Arial 无衬线体"},
-        st.compCap?{s:"PASS",t:"联合图注完整",d:`${st.panels.length} 组角标对齐`}:{s:"WARN",t:"未显示子图标题",d:"建议开启以核对正文"}
-      ];
+      const sp=SPECS[st.compJournal], cks=T().checks(sp, st);
       const er=cks.filter(c=>c.s==="ERROR").length, wn=cks.filter(c=>c.s==="WARN").length, sc=Math.max(0,100-er*25-wn*10);
       const b=document.getElementById("lintBadge");
-      b.textContent = er?`${sc} 分 · ${er} 处红线`:wn?`${sc} 分 · ${wn} 处预警`:"100 分 · 投稿就绪";
+      b.textContent = er?T().lint_err(sc, er):wn?T().lint_warn(sc, wn):T().lint_ok;
       b.className = "pill " + (er?"pill-err":wn?"pill-warn":"pill-ok");
       document.getElementById("fixAllBtn").classList.toggle("hidden", er===0 && wn===0);
       document.getElementById("lintGrid").innerHTML = cks.map(c=>`<div class="lint-item"><div class="${c.s==="PASS"?"ok-c":c.s==="WARN"?"warn-c":"err-c"}" style="font-weight:700;">${c.s==="PASS"?"✓":c.s==="WARN"?"!":"✕"} ${c.t}</div><div class="sub">${c.d}</div></div>`).join("");
@@ -454,26 +708,30 @@
 
     function renderWs() {
       document.getElementById("workspaceFileList").innerHTML = WS_FILES.map((f,i)=>`
-        <div class="row-item"><div style="min-width:0;flex:1;"><div class="mono" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;">${f.path}</div><div class="sub">${f.desc}</div></div>
-        <button class="btn btn-sm ws-btn" data-i="${i}">+ ${f.badge}</button></div>`).join("");
+        <div class="row-item"><div style="min-width:0;flex:1;"><div class="mono" style="font-weight:600;overflow:hidden;text-overflow:ellipsis;">${f.path}</div><div class="sub">${LANG==="en"?f.descEn:f.descZh}</div></div>
+        <button class="btn btn-sm ws-btn" data-i="${i}">+ ${LANG==="en"?f.badgeEn:f.badgeZh}</button></div>`).join("");
       document.querySelectorAll(".ws-btn").forEach(b=>b.onclick=()=>{
         const f=WS_FILES[+b.dataset.i], r=buildChart(f.ctype, CDEF[f.ctype].title, "nature", "stars");
-        st.panels.push({title:CDEF[f.ctype].title, source:`工作区 ${f.path.split('/').pop()}`, src:toUrl(r.svg), methods:r.methods});
-        st.sel=st.panels.length-1; BohriumBridge.log(`直读工作区文件 ${f.path}`); renderComposer(); toast(`已直读 ${f.path.split('/').pop()} 加入拼版`);
+        st.panels.push({title:CDEF[f.ctype].title, source:T().src_ws(f.path.split('/').pop()), src:toUrl(r.svg), methods:r.methods});
+        st.sel=st.panels.length-1; BohriumBridge.log(`Read workspace file ${f.path}`); renderComposer(); toast(T().toast_ws_read(f.path.split('/').pop()));
       });
+    }
+
+    function renderSnapDropdown() {
+      document.getElementById("snapSel").innerHTML = `<option value="">${T().versions(st.snaps.length)}</option>` + st.snaps.map((s,i)=>`<option value="${i}">${s.label}</option>`).join("");
     }
 
     function renderComposer() {
       document.getElementById("panelCountBadge").textContent = st.panels.length;
       const sp=SPECS[st.compJournal];
-      document.getElementById("compMeta").textContent = `${sp.name} (${sp.maxMm} mm) · ${st.compDpi} DPI · 最小字号 ${st.compFontPt.toFixed(1)} pt`;
+      document.getElementById("compMeta").textContent = `${spName(sp)} (${sp.maxMm} mm) · ${st.compDpi} DPI · ${T().min_font} ${st.compFontPt.toFixed(1)} pt`;
       const pl=document.getElementById("panelList");
       pl.innerHTML = st.panels.map((p,i)=>`
         <div class="row-item ${st.sel===i?"sel-ring":""}">
           <div style="display:flex;align-items:center;gap:7px;min-width:0;flex:1;">
             <div class="panel-idx sel-p" data-i="${i}">${pLbl(i)}</div>
             <img class="thumb" src="${p.src}" alt=""/>
-            <div style="min-width:0;flex:1;"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${p.title}</div><div class="sub">${p.source}</div></div>
+            <div style="min-width:0;flex:1;"><div style="font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escXml(p.title)}</div><div class="sub">${escXml(p.source)}</div></div>
           </div>
           <div style="display:flex;gap:3px;">
             <button class="btn btn-sm up" data-i="${i}">↑</button><button class="btn btn-sm dn" data-i="${i}">↓</button><button class="btn btn-sm rm err-c" data-i="${i}">✕</button>
@@ -485,7 +743,7 @@
       pl.querySelectorAll(".rm").forEach(b=>b.onclick=()=>{ st.panels.splice(+b.dataset.i,1); st.sel=Math.min(st.sel,st.panels.length-1); renderComposer(); });
 
       const cur = st.panels[st.sel];
-      document.getElementById("selHint").textContent = cur ? `已选中 Fig 1${pLbl(st.sel)}「${cur.title}」→ 点右侧按钮向玻尔 Agent 追问` : "点击下方任意子图激活玻尔追问";
+      document.getElementById("selHint").textContent = cur ? T().sel_hint(pLbl(st.sel), cur.title) : T().sel_empty;
 
       const paper=document.getElementById("composerPaper"); paper.style.width=sp.w+"px"; paper.style.maxWidth="100%";
       let gc="grid-template-columns:repeat(2,minmax(0,1fr));"; if(st.compLayout==="row3") gc="grid-template-columns:repeat(3,minmax(0,1fr));"; if(st.compLayout==="left1right2") gc="grid-template-columns:1.35fr 1fr;";
@@ -494,11 +752,11 @@
         return `<div class="p-cell ${st.sel===i?"sel-ring":""}" data-i="${i}" style="${spn}${st.compBrd?"border:1px solid #d1d5db;":""}cursor:pointer;position:relative;padding:8px;border-radius:6px;background:#fff;display:flex;flex-direction:column;justify-content:center;">
           <span style="position:absolute;top:6px;left:8px;font-family:Arial,sans-serif;font-size:${Math.max(12,st.compFontPt*2)}px;font-weight:800;color:#111827;">${pLbl(i)}</span>
           <img src="${p.src}" style="width:100%;height:auto;max-height:220px;object-fit:contain;margin-top:16px;"/>
-          ${st.compCap?`<div style="margin-top:6px;text-align:center;font-family:Arial,sans-serif;font-size:12px;color:#374151;">${p.title}</div>`:""}
+          ${st.compCap?`<div style="margin-top:6px;text-align:center;font-family:Arial,sans-serif;font-size:12px;color:#374151;">${escXml(p.title)}</div>`:""}
         </div>`;
       }).join("")}</div>`;
       paper.querySelectorAll(".p-cell").forEach(el=>el.onclick=()=>{ st.sel=+el.dataset.i; renderComposer(); });
-      document.getElementById("compLegend").textContent = `Figure 1 (${sp.name}). ` + st.panels.map((p,i)=>`(${pLbl(i)}) ${p.title}`).join("; ") + ".";
+      document.getElementById("compLegend").textContent = `Figure 1 (${spName(sp)}). ` + st.panels.map((p,i)=>`(${pLbl(i)}) ${p.title}`).join("; ") + ".";
       renderLint();
     }
 
@@ -511,14 +769,14 @@
     function renderDiag() { st.lastDiagSvg=buildDiag(st.diagTitle, st.diagSteps, st.diagDir, st.diagTheme); document.getElementById("diagStage").innerHTML=st.lastDiagSvg; }
     function saveSnap(lbl) {
       st.snaps.push({ label:lbl||`v${st.snaps.length+1}`, compJournal:st.compJournal, compLayout:st.compLayout, panels:JSON.parse(JSON.stringify(st.panels)) });
-      document.getElementById("snapSel").innerHTML = `<option value="">版本 (${st.snaps.length})</option>` + st.snaps.map((s,i)=>`<option value="${i}">${s.label}</option>`).join("");
+      renderSnapDropdown();
     }
     function buildCompSvg() {
-      const sp=SPECS[st.compJournal], W=sp.w, pad=20, gap=16, cols=2, cw=(W-pad*2-gap)/2, ch=250, rn=Math.ceil(st.panels.length/2), H=pad*2+rn*ch+Math.max(0,rn-1)*gap;
+      const sp=SPECS[st.compJournal], W=sp.w, pad=20, gap=16, cw=(W-pad*2-gap)/2, ch=250, rn=Math.ceil(st.panels.length/2), H=pad*2+rn*ch+Math.max(0,rn-1)*gap;
       let inner="";
       st.panels.forEach((p,i)=>{ const x=pad+(i%2)*(cw+gap), y=pad+Math.floor(i/2)*(ch+gap);
-        inner+=`<text x="${x+4}" y="${y+16}" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#111827">${pLbl(i)}</text><image href="${p.src}" x="${x+6}" y="${y+22}" width="${cw-12}" height="${ch-44}" preserveAspectRatio="xMidYMid meet"/>`;
-        if(st.compCap) inner+=`<text x="${x+cw/2}" y="${y+ch-6}" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#374151">${p.title}</text>`;
+        inner+=`<text x="${x+4}" y="${y+16}" font-family="Arial,sans-serif" font-size="15" font-weight="700" fill="#111827">${escXml(pLbl(i))}</text><image href="${p.src}" x="${x+6}" y="${y+22}" width="${cw-12}" height="${ch-44}" preserveAspectRatio="xMidYMid meet"/>`;
+        if(st.compCap) inner+=`<text x="${x+cw/2}" y="${y+ch-6}" text-anchor="middle" font-family="Arial,sans-serif" font-size="12" fill="#374151">${escXml(p.title)}</text>`;
       });
       return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="#fff"/>${inner}</svg>`;
     }
@@ -527,9 +785,14 @@
       const m = ev.data; if (!m || m.type !== "bohrium:scifig:load_panels" || !Array.isArray(m.panels)) return;
       st.panels = m.panels; if (m.layout) { st.compLayout=m.layout; document.getElementById("compLayout").value=m.layout; }
       st.sel = 0; document.querySelector('.nav-tab[data-tab="composer"]').click();
-      BohriumBridge.log(`收到玻尔 Agent 下发：载入 ${m.panels.length} 张子图`); renderComposer(); toast("已接收玻尔对话区下发拼版指令！");
+      BohriumBridge.log(`Received Bohrium Agent dispatch: loaded ${m.panels.length} panels`); renderComposer(); toast(T().toast_agent_rx);
     });
 
+    document.getElementById("langToggleBtn").onclick = () => {
+      LANG = LANG === "en" ? "zh" : "en";
+      try { localStorage.setItem("scifig_lang", LANG); } catch {}
+      applyLang();
+    };
     document.querySelectorAll(".nav-tab").forEach(b=>b.onclick=()=>{ document.querySelectorAll(".nav-tab").forEach(x=>x.classList.remove("active")); b.classList.add("active"); const t=b.dataset.tab; document.getElementById("viewComposer").classList.toggle("hidden",t!=="composer"); document.getElementById("viewDataChart").classList.toggle("hidden",t!=="datachart"); document.getElementById("viewDiagram").classList.toggle("hidden",t!=="diagram"); });
     document.getElementById("compJournal").onchange=e=>{ st.compJournal=e.target.value; renderComposer(); };
     document.getElementById("compLayout").onchange=e=>{ st.compLayout=e.target.value; renderComposer(); };
@@ -539,48 +802,49 @@
     document.getElementById("compPaletteMode").onchange=e=>{ st.compPaletteMode=e.target.value; renderComposer(); };
     document.getElementById("compCapTog").onchange=e=>{ st.compCap=e.target.checked; renderComposer(); };
     document.getElementById("compBrdTog").onchange=e=>{ st.compBrd=e.target.checked; renderComposer(); };
-    document.getElementById("fixAllBtn").onclick=()=>{ st.compDpi=300; st.compFontPt=7.0; st.compPaletteMode="okabe_safe"; st.compCap=true; document.getElementById("compDpi").value="300"; document.getElementById("compFontPt").value="7.0"; document.getElementById("fontPtVal").textContent="7.0"; document.getElementById("compPaletteMode").value="okabe_safe"; document.getElementById("compCapTog").checked=true; renderComposer(); toast("已一键修复全部体检项（100 分）"); };
+    document.getElementById("fixAllBtn").onclick=()=>{ st.compDpi=300; st.compFontPt=7.0; st.compPaletteMode="okabe_safe"; st.compCap=true; document.getElementById("compDpi").value="300"; document.getElementById("compFontPt").value="7.0"; document.getElementById("fontPtVal").textContent="7.0"; document.getElementById("compPaletteMode").value="okabe_safe"; document.getElementById("compCapTog").checked=true; renderComposer(); toast(T().toast_fixed); };
     document.getElementById("expSvgBtn").onclick=()=>{ const a=document.createElement("a"); a.download=`SciFig_${st.compJournal}.svg`; a.href=URL.createObjectURL(new Blob([buildCompSvg()],{type:"image/svg+xml"})); a.click(); };
     document.getElementById("expPngBtn").onclick=async()=>{
       const scale=st.compDpi>=300?3:1.5, sp=SPECS[st.compJournal], W=sp.w, pad=20, gap=16, cw=(W-pad*2-gap)/2, ch=250, rn=Math.ceil(st.panels.length/2), H=pad*2+rn*ch+Math.max(0,rn-1)*gap;
       const c=document.createElement("canvas"); c.width=W*scale; c.height=H*scale; const ctx=c.getContext("2d"); ctx.scale(scale,scale); ctx.fillStyle="#fff"; ctx.fillRect(0,0,W,H);
       const load=s=>new Promise((res,rej)=>{ const im=new Image(); im.onload=()=>res(im); im.onerror=rej; im.src=s; });
       for(let i=0;i<st.panels.length;i++){ const p=st.panels[i], x=pad+(i%2)*(cw+gap), y=pad+Math.floor(i/2)*(ch+gap); ctx.fillStyle="#111827"; ctx.font="bold 15px Arial,sans-serif"; ctx.fillText(pLbl(i),x+4,y+16); try{ const im=await load(p.src), r=Math.min((cw-10)/im.width,(ch-42)/im.height); ctx.drawImage(im,x+(cw-im.width*r)/2,y+22+(ch-42-im.height*r)/2,im.width*r,im.height*r); }catch{} }
-      const a=document.createElement("a"); a.download=`SciFig_${st.compJournal}_${st.compDpi}dpi.png`; a.href=c.toDataURL("image/png"); a.click(); toast(`已导出 ${st.compDpi} DPI PNG`);
+      const a=document.createElement("a"); a.download=`SciFig_${st.compJournal}_${st.compDpi}dpi.png`; a.href=c.toDataURL("image/png"); a.click(); toast(T().toast_png(st.compDpi));
     };
     document.getElementById("saveWsBtn").onclick=()=>BohriumBridge.saveWorkspace(`Fig1_${st.compJournal}.svg`, buildCompSvg(), "image/svg+xml");
-    document.getElementById("copyLegBtn").onclick=()=>{ navigator.clipboard?.writeText(document.getElementById("compLegend").textContent); toast("已复制联合图注"); };
-    document.getElementById("saveSnapBtn").onclick=()=>{ saveSnap(); toast("已保存版本快照"); };
-    document.getElementById("snapSel").onchange=e=>{ if(e.target.value==="") return; const s=st.snaps[+e.target.value]; st.compJournal=s.compJournal; st.compLayout=s.compLayout; st.panels=JSON.parse(JSON.stringify(s.panels)); renderComposer(); toast("已回滚至 "+s.label); };
+    document.getElementById("copyLegBtn").onclick=()=>{ navigator.clipboard?.writeText(document.getElementById("compLegend").textContent); toast(T().toast_copy); };
+    document.getElementById("saveSnapBtn").onclick=()=>{ saveSnap(); toast(T().toast_snap); };
+    document.getElementById("snapSel").onchange=e=>{ if(e.target.value==="") return; const s=st.snaps[+e.target.value]; st.compJournal=s.compJournal; st.compLayout=s.compLayout; st.panels=JSON.parse(JSON.stringify(s.panels)); renderComposer(); toast(T().toast_revert(s.label)); };
     document.getElementById("expProjBtn").onclick=()=>{ const a=document.createElement("a"); a.download="Fig1.scifig.json"; a.href=URL.createObjectURL(new Blob([JSON.stringify({schema:"scifig-project-v1",composer:st},null,2)],{type:"application/json"})); a.click(); };
-    document.getElementById("askResBtn").onclick=()=>{ const p=st.panels[st.sel]||st.panels[0]; if(p) BohriumBridge.sendFollowup(pLbl(st.sel), p.title, "write_results", `请为 Fig 1${pLbl(st.sel)}（${p.title}）撰写 Nature 风格 Results 段落。统计依据：${p.methods||"见工作台"}`); };
-    document.getElementById("askRevBtn").onclick=()=>{ const p=st.panels[st.sel]||st.panels[0]; if(p) BohriumBridge.sendFollowup(pLbl(st.sel), p.title, "review_check", `请以审稿人视角核查 Fig 1${pLbl(st.sel)}（${p.title}）是否存在统计或呈现风险。`); };
-    document.getElementById("simAgentBtn").onclick=()=>{ const a=buildChart("line",CDEF.line.title,"nature","stars"), b=buildChart("scatter",CDEF.scatter.title,"nature","stars"), c=buildChart("heatmap",CDEF.heatmap.title,"nature","stars"), d=buildChart("paired",CDEF.paired.title,"nature","stars"); window.postMessage({type:"bohrium:scifig:load_panels",layout:"grid2x2",panels:[{title:CDEF.line.title,source:"玻尔 Agent 下发",src:toUrl(a.svg),methods:a.methods},{title:CDEF.scatter.title,source:"玻尔 Agent 下发",src:toUrl(b.svg),methods:b.methods},{title:CDEF.heatmap.title,source:"玻尔 Agent 下发",src:toUrl(c.svg),methods:c.methods},{title:CDEF.paired.title,source:"玻尔 Agent 下发",src:toUrl(d.svg),methods:d.methods}]},"*"); };
-    document.getElementById("panelUploadInput").onchange=e=>{ Array.from(e.target.files||[]).forEach(f=>{ const r=new FileReader(); r.onload=()=>{ st.panels.push({title:f.name.replace(/\.[^.]+$/,""),source:"本地图片",src:r.result}); renderComposer(); }; r.readAsDataURL(f); }); };
+    document.getElementById("askResBtn").onclick=()=>{ const p=st.panels[st.sel]||st.panels[0]; if(p) BohriumBridge.sendFollowup(pLbl(st.sel), p.title, "write_results", T().prompt_res(pLbl(st.sel), p.title, p.methods)); };
+    document.getElementById("askRevBtn").onclick=()=>{ const p=st.panels[st.sel]||st.panels[0]; if(p) BohriumBridge.sendFollowup(pLbl(st.sel), p.title, "review_check", T().prompt_rev(pLbl(st.sel), p.title)); };
+    document.getElementById("simAgentBtn").onclick=()=>{ const a=buildChart("line",CDEF.line.title,"nature","stars"), b=buildChart("scatter",CDEF.scatter.title,"nature","stars"), c=buildChart("heatmap",CDEF.heatmap.title,"nature","stars"), d=buildChart("paired",CDEF.paired.title,"nature","stars"); window.postMessage({type:"bohrium:scifig:load_panels",layout:"grid2x2",panels:[{title:CDEF.line.title,source:T().src_agent,src:toUrl(a.svg),methods:a.methods},{title:CDEF.scatter.title,source:T().src_agent,src:toUrl(b.svg),methods:b.methods},{title:CDEF.heatmap.title,source:T().src_agent,src:toUrl(c.svg),methods:c.methods},{title:CDEF.paired.title,source:T().src_agent,src:toUrl(d.svg),methods:d.methods}]},"*"); };
+    document.getElementById("panelUploadInput").onchange=e=>{ Array.from(e.target.files||[]).forEach(f=>{ const r=new FileReader(); r.onload=()=>{ st.panels.push({title:f.name.replace(/\.[^.]+$/,""),source:T().src_local,src:r.result}); renderComposer(); }; r.readAsDataURL(f); }); };
     document.querySelectorAll(".ctype-btn").forEach(b=>b.onclick=()=>{ st.dcType=b.dataset.ctype; st.dcTitle=CDEF[st.dcType].title; document.getElementById("dcTitle").value=st.dcTitle; renderData(); });
     document.getElementById("dcJournal").onchange=e=>{ st.dcJournal=e.target.value; renderData(); };
     document.getElementById("dcSig").onchange=e=>{ st.dcSig=e.target.value; renderData(); };
     document.getElementById("dcTitle").oninput=e=>{ st.dcTitle=e.target.value; renderData(); };
-    document.getElementById("sendChartBtn").onclick=()=>{ st.panels.push({title:st.dcTitle,source:"来自 ② 数据图",src:toUrl(st.lastDataSvg),methods:st.lastDataMethods}); st.sel=st.panels.length-1; renderComposer(); document.querySelector('.nav-tab[data-tab="composer"]').click(); toast("已加入拼版！"); };
+    document.getElementById("sendChartBtn").onclick=()=>{ st.panels.push({title:st.dcTitle,source:T().src_chart,src:toUrl(st.lastDataSvg),methods:st.lastDataMethods}); st.sel=st.panels.length-1; renderComposer(); document.querySelector('.nav-tab[data-tab="composer"]').click(); toast(T().toast_added); };
     document.getElementById("dlChartBtn").onclick=()=>{ const a=document.createElement("a"); a.download=`scifig_${st.dcType}.svg`; a.href=URL.createObjectURL(new Blob([st.lastDataSvg],{type:"image/svg+xml"})); a.click(); };
     document.querySelectorAll(".d-pre").forEach(b=>b.onclick=()=>{ const p=DPRE[b.dataset.p]; st.diagTitle=p.title; st.diagSteps=p.steps; document.getElementById("diagTitle").value=p.title; document.getElementById("diagSteps").value=p.steps; renderDiag(); });
     document.getElementById("diagTitle").oninput=e=>{ st.diagTitle=e.target.value; renderDiag(); };
     document.getElementById("diagSteps").oninput=e=>{ st.diagSteps=e.target.value; renderDiag(); };
     document.getElementById("diagDir").onchange=e=>{ st.diagDir=e.target.value; renderDiag(); };
     document.getElementById("diagTheme").onchange=e=>{ st.diagTheme=e.target.value; renderDiag(); };
-    document.getElementById("sendDiagBtn").onclick=()=>{ st.panels.push({title:st.diagTitle,source:"来自 ③ 流程图",src:toUrl(st.lastDiagSvg)}); st.sel=st.panels.length-1; renderComposer(); document.querySelector('.nav-tab[data-tab="composer"]').click(); toast("已加入拼版！"); };
+    document.getElementById("sendDiagBtn").onclick=()=>{ st.panels.push({title:st.diagTitle,source:T().src_diag,src:toUrl(st.lastDiagSvg)}); st.sel=st.panels.length-1; renderComposer(); document.querySelector('.nav-tab[data-tab="composer"]').click(); toast(T().toast_added); };
     document.getElementById("dlDiagBtn").onclick=()=>{ const a=document.createElement("a"); a.download="scifig_diagram.svg"; a.href=URL.createObjectURL(new Blob([st.lastDiagSvg],{type:"image/svg+xml"})); a.click(); };
 
     document.getElementById("dcTitle").value=st.dcTitle; document.getElementById("diagTitle").value=st.diagTitle; document.getElementById("diagSteps").value=st.diagSteps;
-    renderWs(); renderData(); renderDiag();
+    renderDiag();
     const sL=buildChart("line",CDEF.line.title,"nature","stars"), sS=buildChart("scatter",CDEF.scatter.title,"nature","stars"), sH=buildChart("heatmap",CDEF.heatmap.title,"nature","stars");
     st.panels=[
-      {title:DPRE.workflow.title,source:"来自 ③ 流程图",src:toUrl(st.lastDiagSvg)},
-      {title:CDEF.line.title,source:"工作区 tumor_growth_14d.csv",src:toUrl(sL.svg),methods:sL.methods},
-      {title:CDEF.scatter.title,source:"工作区 biomarker_corr.csv",src:toUrl(sS.svg),methods:sS.methods},
-      {title:CDEF.heatmap.title,source:"工作区 pathway_heatmap.csv",src:toUrl(sH.svg),methods:sH.methods}
+      {title:DPRE.workflow.title,source:T().src_diag,src:toUrl(st.lastDiagSvg)},
+      {title:CDEF.line.title,source:T().src_ws("tumor_growth_14d.csv"),src:toUrl(sL.svg),methods:sL.methods},
+      {title:CDEF.scatter.title,source:T().src_ws("biomarker_corr.csv"),src:toUrl(sS.svg),methods:sS.methods},
+      {title:CDEF.heatmap.title,source:T().src_ws("pathway_heatmap.csv"),src:toUrl(sH.svg),methods:sH.methods}
     ];
-    saveSnap("v1 - 初始四宫格"); renderComposer();
+    saveSnap("v1 - Initial 2x2");
+    applyLang();
   </script>
 </body>
 </html>
