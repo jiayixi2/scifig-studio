@@ -1,0 +1,13 @@
+Well,Group,Relative_Expression
+A1,Control,12.4 mg/L
+A2,Control,13.1 mg/L
+A3,Control,12.8 mg/L
+A4,Control,<LOD
+A5,Control,12.6 mg/L
+A6,Control,13.0 mg/L
+B1,Treatment,45.2 mg/L
+B2,Treatment,44.8 mg/L
+B3,Treatment,46.1 mg/L
+B4,Treatment,480.0 mg/L
+B5,Treatment,45.5 mg/L
+B6,Treatment,44.9 mg/L

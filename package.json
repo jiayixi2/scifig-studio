@@ -1,0 +1,45 @@
+{
+  "name": "dsh-scifig-studio",
+  "version": "0.4.1",
+  "description": "SciFig Studio｜科研一键出图与多图拼版工作台（多图拼版 Fig 1a/b/c/d + 6 大高频数据图 + 投稿前一键体检 + 可编辑矢量流程图）",
+  "license": "MIT",
+  "type": "module",
+  "main": "./lib/index.js",
+  "exports": {
+    ".": {
+      "default": "./lib/index.js"
+    },
+    "./client": {
+      "default": "./lib/client.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  },
+  "files": [
+    "lib/index.js",
+    "lib/client.js",
+    "cordis.patch.yml",
+    "ui/index.html",
+    "skills",
+    "docs",
+    "README.md"
+  ],
+  "keywords": [
+    "dsh-plugin",
+    "bohrium",
+    "scientific-figure",
+    "visualization",
+    "panel-composer"
+  ],
+  "scripts": {
+    "build": "python3 scripts/build_bohrium_zip.py",
+    "test:smoke": "node scripts/smoke_dsh_plugin.mjs"
+  }
+}

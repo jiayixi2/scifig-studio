@@ -1,0 +1,4 @@
+# SciFig Studio DSH / Bohrium Science Space bundle patch layer
+- insert:
+    - id: dsh-scifig-studio
+      name: 'dsh-scifig-studio'
